@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Servicios{% endblock %}
+
+{% block contenido %}
+<h1 class="h3 mb-3" style="color: var(--morado-medio);">Servicios con cita</h1>
+<p style="color: var(--gris-texto-sec);">Atendemos de lunes a sábado, de 8:00 a.m. a 5:00 p.m.</p>
+
+<div class="row g-3">
+  {% for servicio in servicios %}
+  <div class="col-md-6 col-lg-4">
+    <div class="card tarjeta-servicio h-100">
+      <div class="card-body">
+        <span class="badge etiqueta mb-2">{{ servicio.get_tipo_display }}</span>
+        <h5 class="card-title" style="color: var(--morado-oscuro);">{{ servicio.nombre }}</h5>
+        <p class="card-text" style="color: var(--gris-texto-sec);">{{ servicio.descripcion }}</p>
+        <p class="mb-1"><span class="precio">${{ servicio.precio|floatformat:0 }}</span> · {{ servicio.duracion_minutos }} min</p>
+      </div>
+      {# boton-agendar #}
+    </div>
+  </div>
+  {% empty %}
+  <p style="color: var(--gris-texto-sec);">Aún no hay servicios disponibles.</p>
+  {% endfor %}
+</div>
+{% endblock %}
