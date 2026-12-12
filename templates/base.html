@@ -28,7 +28,12 @@
           {# menu-izquierda #}
         </ul>
         <ul class="navbar-nav ms-auto align-items-lg-center">
-          {# menu-carrito #}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'ver_carrito' %}">🛒 Carrito
+              <span class="badge ms-1" style="background-color: var(--violeta-acento); color: #ffffff;">{{ carrito_cantidad }}</span>
+              <small class="text-light ms-1">(${{ carrito_total|floatformat:0 }})</small>
+            </a>
+          </li>
           {% if user.is_authenticated %}
           <li class="nav-item"><a class="nav-link" href="{% url 'perfil' %}">👤 {{ user.first_name|default:user.username }}</a></li>
           <li class="nav-item">
